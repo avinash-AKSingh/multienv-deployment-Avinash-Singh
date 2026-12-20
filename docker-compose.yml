@@ -1,0 +1,33 @@
+services:
+  backend-dev:
+    build: ./backend/dev
+    container_name: ticket-backend-dev
+    env_file: ./backend/dev/.env
+    ports:
+      - "3001:3001"
+    networks:
+      - ticket-net
+
+  backend-prod:
+    build: ./backend/prod
+    container_name: ticket-backend-prod
+    env_file: ./backend/prod/.env
+    ports:
+      - "3002:3002"
+    networks:
+      - ticket-net
+
+  frontend:
+    build: ./frontend
+    container_name: ticket-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend-dev
+      - backend-prod
+    networks:
+      - ticket-net
+
+networks:
+  ticket-net:
+    driver: bridge

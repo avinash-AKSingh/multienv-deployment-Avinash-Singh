@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-Env Ticket Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; }
+    .row { display: flex; gap: 16px; margin-bottom: 20px; }
+    .card { flex: 1; border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Multi-Environment Ticket Management</h1>
+  <div class="row">
+    <div class="card">
+      <h2>Development (/dev)</h2>
+      <button onclick="checkHealth('dev')">Health</button>
+      <button onclick="loadTickets('dev')">List Tickets</button>
+      <button onclick="createTicket('dev')">Create Ticket</button>
+      <pre id="dev-out">Ready</pre>
+    </div>
+    <div class="card">
+      <h2>Production (/prod)</h2>
+      <button onclick="checkHealth('prod')">Health</button>
+      <button onclick="loadTickets('prod')">List Tickets</button>
+      <button onclick="createTicket('prod')">Create Ticket</button>
+      <pre id="prod-out">Ready</pre>
+    </div>
+  </div>
+  <script>
+    async function checkHealth(env) {
+      const res = await fetch(//health);
+      document.getElementById(${env}-out).textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function loadTickets(env) {
+      const res = await fetch(//tickets);
+      document.getElementById(${env}-out).textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function createTicket(env) {
+      const res = await fetch(//tickets, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: ${env} sample ticket })
+      });
+      document.getElementById(${env}-out).textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
